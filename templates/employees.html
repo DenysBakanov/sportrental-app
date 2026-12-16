@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Працівники за регіоном{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Працівники за регіоном</h1>
+<p class="text-muted">Функції <code>fn_CountEmployeesByRegion</code> (скалярна) і <code>fn_EmployeesByRegion</code> (таблична)</p>
+<form id="region-form" class="d-flex gap-2 mb-3">
+  <input id="region" name="region" class="form-control w-auto" placeholder="Напр. Харків" maxlength="200" required>
+  <button class="btn btn-primary" type="submit">Показати</button>
+</form>
+<p id="employee-count" class="fw-semibold"></p>
+<table class="table align-middle">
+  <thead><tr><th>Прізвище, ім'я</th><th>Посада</th><th>Адреса</th><th>Дата найму</th><th>Локація</th></tr></thead>
+  <tbody id="employee-rows"></tbody>
+</table>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'js/employees.js' %}"></script>{% endblock %}

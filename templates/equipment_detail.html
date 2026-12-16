@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Картка товару{% endblock %}
+{% block content %}
+<div id="equipment" data-id="{{ pk }}">
+  <div class="d-flex justify-content-between align-items-start mb-3">
+    <h1 class="h3" id="equipment-name">Спорядження №{{ pk }}</h1>
+    <button id="deactivate-btn" class="btn btn-outline-danger" type="button" disabled>Деактивувати</button>
+  </div>
+  <dl class="row" id="equipment-fields"></dl>
+  <h2 class="h5 mt-4">Історія прокатів</h2>
+  <table class="table table-sm align-middle">
+    <thead><tr><th>Замовлення</th><th>Дата</th><th>Статус</th><th>Клієнт</th><th class="text-end">К-сть</th><th class="text-end">Днів</th><th class="text-end">Ціна/день</th><th class="text-end">Сума</th></tr></thead>
+    <tbody id="rental-rows"></tbody>
+  </table>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'js/equipment_detail.js' %}"></script>{% endblock %}

@@ -1,0 +1,7 @@
+Django==5.2.20
+djangorestframework==3.18.3
+drf-spectacular==0.30.0
+drf-spectacular-sidecar==2026.10.1
+mssql-django==2.0.0
+pyodbc==5.5.0
+python-dotenv==1.2.4

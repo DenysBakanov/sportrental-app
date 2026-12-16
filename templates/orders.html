@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Замовлення{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Замовлення</h1>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="d-flex align-items-center gap-2 mb-2">
+      <label for="status-filter" class="form-label mb-0">Статус</label>
+      <select id="status-filter" class="form-select w-auto">
+        <option value="">Усі</option>
+        <option>Активний</option>
+        <option>Завершений</option>
+        <option>Скасований</option>
+      </select>
+    </div>
+    <table class="table align-middle">
+      <thead><tr><th>№</th><th>Дата</th><th>Статус</th><th>Клієнт</th><th>Спорядження</th><th class="text-end">Сума</th></tr></thead>
+      <tbody id="order-rows"></tbody>
+    </table>
+  </div>
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="h5">Додати спорядження в замовлення</h2>
+        <p class="text-muted small">Процедура <code>usp_AddOrderItemStrict</code></p>
+        <form id="item-form">
+          <div class="row g-2 mb-3">
+            <div class="col-6"><label class="form-label" for="order-id">Замовлення №</label>
+              <input id="order-id" name="order_id" type="number" class="form-control" value="5" min="1" required></div>
+            <div class="col-6"><label class="form-label" for="equipment-id">Спорядження №</label>
+              <input id="equipment-id" name="equipment_id" type="number" class="form-control" value="2" min="1" required></div>
+            <div class="col-6"><label class="form-label" for="quantity">Кількість</label>
+              <input id="quantity" name="quantity" type="number" class="form-control" value="1" required></div>
+            <div class="col-6"><label class="form-label" for="rental-days">Днів</label>
+              <input id="rental-days" name="rental_days" type="number" class="form-control" value="1" required></div>
+          </div>
+          <button class="btn btn-primary" type="submit">Додати</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'js/orders.js' %}"></script>{% endblock %}

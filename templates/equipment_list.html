@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% load static %}
+{% block title %}Спорядження{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Спорядження</h1>
+<div class="row g-4">
+  <div class="col-lg-8">
+    <div class="d-flex align-items-center gap-2 mb-2">
+      <label for="category-filter" class="form-label mb-0">Категорія</label>
+      <select id="category-filter" class="form-select w-auto">
+        <option value="">Усі</option>
+      </select>
+    </div>
+    <table class="table table-hover align-middle">
+      <thead><tr><th>Назва</th><th>Категорія</th><th>Бренд / модель</th><th class="text-end">Ціна/день</th><th class="text-end">Доступно</th><th>Стан</th></tr></thead>
+      <tbody id="equipment-rows"></tbody>
+    </table>
+  </div>
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-body">
+        <h2 class="h5">Нова категорія</h2>
+        <p class="text-muted small">Процедура <code>usp_InsertCategory</code></p>
+        <form id="category-form">
+          <div class="mb-2"><label class="form-label" for="category-name">Назва</label>
+            <input id="category-name" name="category_name" class="form-control" maxlength="100" required></div>
+          <div class="mb-3"><label class="form-label" for="category-description">Опис</label>
+            <textarea id="category-description" name="description" class="form-control" rows="2"></textarea></div>
+          <button class="btn btn-primary" type="submit">Додати</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script type="module" src="{% static 'js/equipment_list.js' %}"></script>{% endblock %}
